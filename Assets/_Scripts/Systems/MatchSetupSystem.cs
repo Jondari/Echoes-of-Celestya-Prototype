@@ -9,9 +9,10 @@ public class MatchSetupSystem : Singleton<MatchSetupSystem>
     [SerializeField] private GameObject standaloneEventSystem;
     [SerializeField] private AudioListener standaloneAudioListener;
     [SerializeField] private bool standaloneCounterAttackEnabled = true;
+    [SerializeField] private SpriteRenderer backgroundRenderer;
 
 
-    public void SetupBattle()
+    public void SetupBattle(Sprite backgroundOverride = null)
     {
         HeroData selectedHero = null;
         
@@ -67,6 +68,20 @@ public class MatchSetupSystem : Singleton<MatchSetupSystem>
             {
                 Debug.LogError("Battle composition contains a missing enemy.", this);
                 return;
+            }
+        }
+
+        if (backgroundOverride != null)
+        {
+            if (backgroundRenderer != null)
+            {
+                backgroundRenderer.sprite = backgroundOverride;
+            }
+            else
+            {
+                Debug.LogWarning(
+                    "No background renderer assigned for the battle background override.",
+                    this);
             }
         }
 

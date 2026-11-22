@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class BattleSceneController : Singleton<BattleSceneController>
 {
+    [SerializeField] private Sprite battleBackground;
+
     private bool isLoading = false;
 
     public void LoadBattle(int battleIndex)
@@ -54,7 +56,7 @@ public class BattleSceneController : Singleton<BattleSceneController>
         );
         Scene battleScene = SceneManager.GetSceneByName("Battle");
         SceneManager.SetActiveScene(battleScene);
-        MatchSetupSystem.Instance.SetupBattle();
+        MatchSetupSystem.Instance.SetupBattle(battleBackground);
         isLoading = false;
     }
 

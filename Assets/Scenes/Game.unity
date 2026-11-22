@@ -2987,6 +2987,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a49b02e23ec3fb42998c674f86e6efe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattleSceneController
+  battleBackground: {fileID: 21300000, guid: 2629fd5b8ecc41944a8825bfc93d551d, type: 3}
 --- !u!1 &433392006
 GameObject:
   m_ObjectHideFlags: 0

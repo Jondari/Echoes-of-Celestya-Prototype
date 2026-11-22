@@ -8,6 +8,7 @@ public class CombatantView : MonoBehaviour
     [SerializeField] private TMP_Text healthText;
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private StatusEffectsUI statusEffectsUI;
+    [SerializeField] private UnityEngine.UI.Image healthFill;
 
     [Header("Idle Bounce")]
     [SerializeField] private bool enableIdleBounce = true;
@@ -105,13 +106,17 @@ public class CombatantView : MonoBehaviour
     {
         MaxHealth = CurrentHealth = health;
         spriteRenderer.sprite = image;
-        UpdateHealthText();
+        UpdateHealthDisplay();
         StartIdleBounce();
     }
 
-    private void UpdateHealthText()
+    private void UpdateHealthDisplay()
     {
-        healthText.text = "HP: " + CurrentHealth;
+        float healthRatio = MaxHealth > 0
+        ? (float)CurrentHealth / MaxHealth
+        : 0f;
+        healthFill.fillAmount = Mathf.Clamp01(healthRatio);
+        healthText.text = $"{CurrentHealth} / {MaxHealth}";
     }
 
     public void Damage(int damageAmount)
@@ -145,7 +150,7 @@ public class CombatantView : MonoBehaviour
         }
         // shaking animation
         transform.DOShakePosition(0.2f, 0.5f).SetLink(gameObject, LinkBehaviour.KillOnDestroy);
-        UpdateHealthText() ;
+        UpdateHealthDisplay() ;
     }
 
     public void AddStatusEffect(StatusEffectType type, int stackCount)
@@ -191,7 +196,7 @@ public class CombatantView : MonoBehaviour
 
         int recoveredHealth = Mathf.Min(amount, MaxHealth - CurrentHealth);
         CurrentHealth += recoveredHealth;
-        UpdateHealthText();
+        UpdateHealthDisplay();
     }
 
     /// <summary>

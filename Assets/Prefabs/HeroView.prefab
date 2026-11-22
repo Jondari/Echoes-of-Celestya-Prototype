@@ -48,6 +48,10 @@ MonoBehaviour:
   healthText: {fileID: 8014839642215538532}
   spriteRenderer: {fileID: 3696649434221607739}
   statusEffectsUI: {fileID: 8007895276274584874}
+  healthFill: {fileID: 8370039301047404906}
+  enableIdleBounce: 1
+  idleBounceAmount: 0.0104
+  idleBounceCycleDuration: {x: 2.4, y: 3.6}
 --- !u!1001 &1205540422712977585
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -100,6 +104,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CombatantViewBase
       objectReference: {fileID: 0}
+    - target: {fileID: 7247042514766733787, guid: 62c87012de506ec45b75af02fa4c6fce, type: 3}
+      propertyPath: m_FillAmount
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 9187517582219392981, guid: 62c87012de506ec45b75af02fa4c6fce, type: 3}
       propertyPath: m_fontSize
       value: 30
@@ -145,3 +153,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
+--- !u!114 &8370039301047404906 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7247042514766733787, guid: 62c87012de506ec45b75af02fa4c6fce, type: 3}
+  m_PrefabInstance: {fileID: 1205540422712977585}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image

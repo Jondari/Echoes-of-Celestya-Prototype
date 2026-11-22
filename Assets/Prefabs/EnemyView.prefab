@@ -324,6 +324,10 @@ MonoBehaviour:
   healthText: {fileID: 7350021704806602022}
   spriteRenderer: {fileID: 4213056909185134969}
   statusEffectsUI: {fileID: 7357520250913507176}
+  healthFill: {fileID: 9012461075369296680}
+  enableIdleBounce: 1
+  idleBounceAmount: 0.0104
+  idleBounceCycleDuration: {x: 2.4, y: 3.6}
   intentText: {fileID: 603043644378887557}
   intentIcon: {fileID: 2041449390397634744}
 --- !u!65 &897565769743357072
@@ -460,3 +464,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b233d75fee17a8448a161e4ff645e900, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatusEffectsUI
+--- !u!114 &9012461075369296680 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7247042514766733787, guid: 62c87012de506ec45b75af02fa4c6fce, type: 3}
+  m_PrefabInstance: {fileID: 1837498731423802099}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image

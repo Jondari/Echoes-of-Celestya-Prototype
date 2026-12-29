@@ -112,3 +112,18 @@ InitTestScene*.unity*
 /AGENTS.md
 /Assets/Reference/
 /Assets/Reference.meta
+
+# Licenced Assets
+# Odin Inspector
+/Assets/Plugins/Sirenix/
+/Assets/Plugins/Sirenix.meta
+
+# Dialogue System + Common (Pixel Crushers)
+/Assets/Plugins/Pixel Crushers/
+/Assets/Plugins/Pixel Crushers.meta
+/Assets/Pixel Crushers/
+/Assets/Pixel Crushers.meta
+
+# Card Controleler Pro
+/Assets/Plugins/CardControllerPro/
+/Assets/Plugins/CardControllerPro.meta

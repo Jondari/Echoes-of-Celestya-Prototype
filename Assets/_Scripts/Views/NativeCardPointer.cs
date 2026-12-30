@@ -35,7 +35,7 @@ public class NativeCardPointer : MonoBehaviour
     {
         if (!Interactions.Instance.PlayerCanInteract())
             return;
-        if (cardView.Card.ManualTargetEffect != null)
+        if (CardInteractionService.RequiresManualTarget(cardView.Card))
         {
             ManualTargetSystem.Instance.StartTargeting(transform.position);
         }
@@ -55,7 +55,7 @@ public class NativeCardPointer : MonoBehaviour
     {
         if (!Interactions.Instance.PlayerCanInteract())
             return;
-        if (cardView.Card.ManualTargetEffect != null)
+        if (CardInteractionService.RequiresManualTarget(cardView.Card))
             return;
         transform.position = MouseUtil.GetMousePositionInWorldSpace(-1);
     }
@@ -64,23 +64,21 @@ public class NativeCardPointer : MonoBehaviour
     {
         if (!Interactions.Instance.PlayerCanInteract())
             return;
-        if (cardView.Card.ManualTargetEffect != null)
+        if (CardInteractionService.RequiresManualTarget(cardView.Card))
         {
             EnemyView target = ManualTargetSystem.Instance.EndTargeting(MouseUtil.GetMousePositionInWorldSpace(-1));
-            if (target != null && ManaSystem.Instance.HasEnoughMana(cardView.Card.Mana))
+            if (target != null && CardInteractionService.HasEnoughMana(cardView.Card))
             {
-                PlayCardGA playCardGA = new(cardView.Card, target);
-                ActionSystem.Instance.Perform(playCardGA);
+                CardInteractionService.Play(cardView.Card, target);
             }
         }
         else
         {
-            if (ManaSystem.Instance.HasEnoughMana(cardView.Card.Mana)
+            if (CardInteractionService.HasEnoughMana(cardView.Card)
             && Physics.Raycast(transform.position, Vector3.forward, out RaycastHit hit, 10f, dropLayer))
             {
                 // Play card
-                PlayCardGA playCardGA = new(cardView.Card);
-                ActionSystem.Instance.Perform(playCardGA);
+                CardInteractionService.Play(cardView.Card);
             }
             else
             {

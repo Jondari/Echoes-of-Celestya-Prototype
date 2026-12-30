@@ -828,6 +828,7 @@ GameObject:
   m_Component:
   - component: {fileID: 340805534}
   - component: {fileID: 340805535}
+  - component: {fileID: 340805536}
   m_Layer: 0
   m_Name: CardSystem
   m_TagString: Untagged
@@ -862,6 +863,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16dfa404f2f9baf498e39a0f778f599c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardSystem
+  handPresenter: {fileID: 340805536}
+--- !u!114 &340805536
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 340805533}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff91eed33364bcc4887403d47816520b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NativeHandPresenter
   handView: {fileID: 1847342636}
   drawPilePoint: {fileID: 83591115}
   discardPilePoint: {fileID: 717155465}

@@ -1,13 +1,11 @@
-using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class CardSystem : Singleton<CardSystem>
 {
-    [SerializeField] private HandView handView;
-    [SerializeField] private Transform drawPilePoint;
-    [SerializeField] private Transform discardPilePoint;
+    [SerializeField] private MonoBehaviour handPresenter;
+    private IHandPresenter HandPresenter => (IHandPresenter)handPresenter;
     private readonly List<Card> drawPile = new();
     private readonly List<Card> discardPile = new();
     private readonly List<Card> hand = new();
@@ -60,8 +58,7 @@ public class CardSystem : Singleton<CardSystem>
     {
         foreach(var card in hand)
         {
-            CardView cardView = handView.RemoveCard(card);
-            yield return DiscardCard(cardView);
+            yield return HandPresenter.Discard(card, discardPile.Add);
         }
         hand.Clear();
     }
@@ -69,8 +66,7 @@ public class CardSystem : Singleton<CardSystem>
     private IEnumerator PlayCardPerformer(PlayCardGA playCardGA)
     {
         hand.Remove(playCardGA.Card);
-        CardView cardView = handView.RemoveCard(playCardGA.Card);
-        yield return DiscardCard(cardView);
+        yield return HandPresenter.Discard(playCardGA.Card, discardPile.Add);
 
         SpendManaGA spendManaGA = new(playCardGA.Card.Mana);
         ActionSystem.Instance.AddReaction(spendManaGA);
@@ -95,22 +91,13 @@ public class CardSystem : Singleton<CardSystem>
     {
         Card card = drawPile.Draw();
         hand.Add(card);
-        CardView cardView = CardViewCreator.Instance.CreateCardView(card, drawPilePoint.position, drawPilePoint.rotation);
-        yield return handView.AddCard(cardView);
+
+        yield return HandPresenter.Draw(card);
     }
 
     private void RefillDeck()
     {
         drawPile.AddRange(discardPile);
         discardPile.Clear();
-    }
-
-    private IEnumerator DiscardCard(CardView cardView)
-    {
-        discardPile.Add(cardView.Card);
-        cardView.transform.DOScale(Vector3.zero, 0.15f);
-        Tween tween = cardView.transform.DOMove(discardPilePoint.position, 0.15f);
-        yield return tween.WaitForCompletion();
-        Destroy(cardView.gameObject);
     }
 }

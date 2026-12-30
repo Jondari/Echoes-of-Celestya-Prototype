@@ -1,13 +1,8 @@
-using TMPro;
 using UnityEngine;
 
 public class CardView : MonoBehaviour
 {
-    [SerializeField] private TMP_Text title;
-    [SerializeField] private TMP_Text description;
-    [SerializeField] private TMP_Text mana;
-    [SerializeField] private SpriteRenderer imageSR;
-    [SerializeField] private GameObject wrapper;
+    [SerializeField] private CardVisual cardVisual;
     [SerializeField] private LayerMask dropLayer;
     public Card Card {  get; private set; }
     private Vector3 dragStartPosition;
@@ -16,17 +11,14 @@ public class CardView : MonoBehaviour
     public void Setup(Card card)
     {
         this.Card = card;
-        this.title.text = card.Title;
-        this.description.text = card.Description;
-        this.mana.text = card.Mana.ToString();
-        this.imageSR.sprite = card.Image;
+        cardVisual.Render(card);
     }
 
     private void OnMouseEnter()
     {
         if (!Interactions.Instance.PlayerCanHover())
             return;
-        wrapper.SetActive(false);
+        cardVisual.gameObject.SetActive(false);
         Vector3 pos = new(transform.position.x, -2, 0);
         CardViewHoverSystem.Instance.Show(Card, pos);
     }
@@ -36,7 +28,7 @@ public class CardView : MonoBehaviour
         if (!Interactions.Instance.PlayerCanHover())
             return;
         CardViewHoverSystem.Instance.Hide();
-        wrapper.SetActive(true);
+        cardVisual.gameObject.SetActive(true);
     }
 
     void OnMouseDown()
@@ -50,7 +42,7 @@ public class CardView : MonoBehaviour
         else
         {
             Interactions.Instance.PlayerIsDragging = true;
-            wrapper.SetActive(true);
+            cardVisual.gameObject.SetActive(true);
             CardViewHoverSystem.Instance.Hide();
             dragStartPosition = transform.position;
             dragStartRotation = transform.rotation;

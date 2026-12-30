@@ -736,8 +736,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7978091829626175135}
+  - component: {fileID: 3264612804899625795}
   m_Layer: 0
-  m_Name: Wrapper
+  m_Name: CardVisual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -763,6 +764,22 @@ Transform:
   - {fileID: 3082514558069748858}
   m_Father: {fileID: 438747041747689692}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3264612804899625795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6707478836025099386}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c8ece42abdd3904c942b05973265136, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardVisual
+  title: {fileID: 6502343079642119002}
+  description: {fileID: 7614200834556320139}
+  mana: {fileID: 7065029825237153744}
+  imageSR: {fileID: 2819928728922558064}
 --- !u!1 &7215370248814486159
 GameObject:
   m_ObjectHideFlags: 0
@@ -810,11 +827,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9720d1a623062a44aaabdb58fab18a1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardView
-  title: {fileID: 6502343079642119002}
-  description: {fileID: 7614200834556320139}
-  mana: {fileID: 7065029825237153744}
-  imageSR: {fileID: 2819928728922558064}
-  wrapper: {fileID: 6707478836025099386}
+  cardVisual: {fileID: 3264612804899625795}
   dropLayer:
     serializedVersion: 2
     m_Bits: 64

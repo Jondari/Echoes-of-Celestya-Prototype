@@ -792,6 +792,7 @@ GameObject:
   - component: {fileID: 6116121190657316312}
   - component: {fileID: 5731923515847504444}
   - component: {fileID: 4890985677109213374}
+  - component: {fileID: 603333922149815116}
   m_Layer: 0
   m_Name: CardView
   m_TagString: Untagged
@@ -828,9 +829,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardView
   cardVisual: {fileID: 3264612804899625795}
-  dropLayer:
-    serializedVersion: 2
-    m_Bits: 64
 --- !u!210 &5731923515847504444
 SortingGroup:
   m_ObjectHideFlags: 0
@@ -865,3 +863,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 3.6, y: 4.8, z: 0.01}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &603333922149815116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7215370248814486159}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a6a29f3248f2614f9ace1e41b4a7392, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NativeCardPointer
+  dropLayer:
+    serializedVersion: 2
+    m_Bits: 64

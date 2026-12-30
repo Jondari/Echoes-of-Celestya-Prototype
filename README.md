@@ -35,7 +35,7 @@ A small, data-driven deck-building combat prototype made with Unity. The project
 2. Add the project directory to Unity Hub.
 3. Open it with Unity `6000.4.10f1`.
 4. Wait for package restoration and asset import to finish.
-5. Open `Assets/Slay-the-spire-tutoriel.unity`.
+5. Open `Assets/Scenes/Game.unity`.
 6. Enter Play Mode.
 
 ## How to Play

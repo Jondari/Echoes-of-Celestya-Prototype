@@ -34,6 +34,16 @@ public class CardSystem : Singleton<CardSystem>
         }
     }
 
+    public bool ContainsInHand(Card card)
+    {
+        return card != null && hand.Contains(card);
+    }
+
+    public int HandIndex(Card card)
+    {
+        return hand.IndexOf(card);
+    }
+
     // Performers
 
     private IEnumerator DrawCardsPerformer(DrawCardsGA drawCardsGA)

@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd0d740e6368ea047b31c972330cb43e, type: 3}
+  m_Name: CCP_Target
+  m_EditorClassIdentifier: Assembly-CSharp::CCPCardProfile
+  cardName: 
+  description: 
+  frontArt: {fileID: 0}
+  backArt: {fileID: 0}
+  cardType: 4
+  placeableFromHand: 1
+  autoDestroyOnUse: 0
+  placeAnimation:
+    rid: 5520312146536169563
+  attackAnimation:
+    rid: 5520312146536169564
+  pickupAnimation:
+    rid: 5520312146536169565
+  useAnimation:
+    rid: 5520312146536169566
+  references:
+    version: 2
+    RefIds:
+    - rid: 5520312146536169563
+      type: {class: DefaultPlaceAnimation, ns: CCP, asm: CardControllerPro}
+      data: 
+    - rid: 5520312146536169564
+      type: {class: ArcAttackAnimation, ns: CCP, asm: CardControllerPro}
+      data:
+        retreatPoint: 0.6
+        durationWindup: 0.6
+        durationStrike: 0.15
+        durationRetreat: 0.35
+        durationPause: 0.15
+        durationReturn: 0.5
+    - rid: 5520312146536169565
+      type: {class: DefaultPickupAnimation, ns: CCP, asm: CardControllerPro}
+      data: 
+    - rid: 5520312146536169566
+      type: {class: NoneUseAnimation, ns: CCP, asm: CardControllerPro}
+      data: 

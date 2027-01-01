@@ -513,6 +513,135 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &216900564
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 216900565}
+  - component: {fileID: 216900567}
+  - component: {fileID: 216900566}
+  m_Layer: 0
+  m_Name: HandGroup
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &216900565
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 216900564}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -4, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1470030355}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!210 &216900566
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 216900564}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 10
+  m_SortAtRoot: 0
+  m_Sort3DAs2D: 0
+--- !u!114 &216900567
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 216900564}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f81ed0682b7184955a5274df64d7b213, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CardControllerPro::CCP.CardGroup
+  cardList: []
+  cardSpacing: 1.03
+  maxWidth: 0
+  fanRadius: 17.5
+  curveRadius: 0
+  yOffsetPerCard: 0
+  zOffsetPerCard: -0.01
+  cardScale: 2.52
+  anchorToFirstCard: 0
+  tweenEaseType: 6
+  tweenDuration: 0.15
+  hoverYOffset: 2
+  hoverZOffset: -0.1
+  makeRoomOnHover: 0
+  hoverSpacing: 0.5
+  hoverAnimation:
+    rid: 2183137543967211603
+  onClickAction: 0
+  onClickCustom:
+    m_PersistentCalls:
+      m_Calls: []
+  selectAnimation:
+    rid: 5520312101120245977
+  showSelectionMark: 0
+  maxSelectedCards: 0
+  deselectVisualsOnRemove: 0
+  allowPickup: 1
+  resetRotationOnPickup: 0
+  allowReorderingDuringDrag: 0
+  reorderYThreshold: 1.5
+  onlyTopCardInteractive: 0
+  allowNavigation: 1
+  defaultFocus: 0
+  wrapNavigation: 1
+  navigateUp: {fileID: 0}
+  navigateDown: {fileID: 0}
+  navigateLeft: {fileID: 0}
+  navigateRight: {fileID: 0}
+  isTargetable: 0
+  isPlayerHand: 1
+  AttackingCardParent: {fileID: 0}
+  enableTilt: 0
+  tiltTowardsCursor: 1
+  autoTiltAmount: 5
+  manualTiltAmount: 15
+  tiltSpeed: 40
+  events:
+    cardAdded:
+      m_PersistentCalls:
+        m_Calls: []
+    cardRemoved:
+      m_PersistentCalls:
+        m_Calls: []
+    selectionChanged:
+      m_PersistentCalls:
+        m_Calls: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 2183137543967211603
+      type: {class: StraightenHoverAnimation, ns: , asm: Assembly-CSharp}
+      data:
+        scaleUp:
+          scaleMultiplier: 1.25
+          duration: 0.2
+        rotationDuration: 0.15
+    - rid: 5520312101120245977
+      type: {class: LiftSelectAnimation, ns: CCP, asm: CardControllerPro}
+      data:
+        liftAmount: 50
+        duration: 0.2
 --- !u!1 &292463627
 GameObject:
   m_ObjectHideFlags: 0
@@ -863,7 +992,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16dfa404f2f9baf498e39a0f778f599c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardSystem
-  handPresenter: {fileID: 340805536}
+  handPresenter: {fileID: 1470030356}
 --- !u!114 &340805536
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2128,6 +2257,7 @@ GameObject:
   - component: {fileID: 1317416700}
   - component: {fileID: 1317416699}
   - component: {fileID: 1317416698}
+  - component: {fileID: 1317416701}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -2253,6 +2383,22 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!114 &1317416701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1317416696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c49b4cc203aa6414fae5c798d1d0e7d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.PhysicsRaycaster
+  m_EventMask:
+    serializedVersion: 2
+    m_Bits: 224
+  m_MaxRayIntersections: 0
 --- !u!1 &1329577037
 GameObject:
   m_ObjectHideFlags: 0
@@ -2495,6 +2641,59 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1416954717}
   m_CullTransparentMesh: 1
+--- !u!1 &1470030354
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1470030355}
+  - component: {fileID: 1470030356}
+  m_Layer: 0
+  m_Name: CCP_BattleCards
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1470030355
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1470030354}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 216900565}
+  - {fileID: 1685558024}
+  m_Father: {fileID: 1620137879}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1470030356
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1470030354}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df351620eb15a0049be3cd11bf40221d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CCPHandPresenter
+  cardPrefab: {fileID: 6452934659199918613, guid: 764a5b8aae0de5e43add920814594a5f, type: 3}
+  autoProfile: {fileID: 11400000, guid: 77743bcc6c6ef4e47b75f8caf5e72351, type: 2}
+  targetProfile: {fileID: 11400000, guid: d9cb97a1c26ab674b80fdc967be1fae2, type: 2}
+  handGroup: {fileID: 216900567}
+  playZone: {fileID: 1566878380}
+  drawPilePoint: {fileID: 83591115}
+  discardPilePoint: {fileID: 717155465}
 --- !u!1 &1524637694
 GameObject:
   m_ObjectHideFlags: 0
@@ -2536,6 +2735,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1566878378}
   - component: {fileID: 1566878379}
+  - component: {fileID: 1566878380}
   m_Layer: 6
   m_Name: DropArea
   m_TagString: Untagged
@@ -2579,6 +2779,30 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 20, y: 8, z: 0.01}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1566878380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1566878377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa22d6cecd4dc43e1b3c7208f98022e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CardControllerPro::CCP.CardDropZone
+  activateWhenMovingCards: 0
+  visibilityTarget: {fileID: 0}
+  cardGroup: {fileID: 1685558026}
+  allowDroppingCardsFromDestinationGroup: 0
+  insertAtPointer: 0
+  maxCards: 0
+  dropHighlight: {fileID: 0}
+  useAnimationTarget: {fileID: 0}
+  events:
+    cardUsed:
+      m_PersistentCalls:
+        m_Calls: []
 --- !u!1 &1578899289
 GameObject:
   m_ObjectHideFlags: 0
@@ -2795,6 +3019,7 @@ Transform:
   - {fileID: 1235543789}
   - {fileID: 997538803}
   - {fileID: 164218099}
+  - {fileID: 1470030355}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1626512999
@@ -3033,6 +3258,133 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BurnSystem
   burnVFX: {fileID: 8194992990867289339, guid: 99bc28c0d45f51c4fbac01080b73edc7, type: 3}
+--- !u!1 &1685558023
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1685558024}
+  - component: {fileID: 1685558026}
+  - component: {fileID: 1685558025}
+  m_Layer: 0
+  m_Name: PlayGroup
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1685558024
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1685558023}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1470030355}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!210 &1685558025
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1685558023}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
+  m_Sort3DAs2D: 0
+--- !u!114 &1685558026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1685558023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f81ed0682b7184955a5274df64d7b213, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CardControllerPro::CCP.CardGroup
+  cardList: []
+  cardSpacing: 1.5
+  maxWidth: 0
+  fanRadius: 0
+  curveRadius: 0
+  yOffsetPerCard: 0
+  zOffsetPerCard: 0
+  cardScale: 1
+  anchorToFirstCard: 0
+  tweenEaseType: 6
+  tweenDuration: 0.3
+  hoverYOffset: 0.5
+  hoverZOffset: -0.01
+  makeRoomOnHover: 1
+  hoverSpacing: 0.5
+  hoverAnimation:
+    rid: 5520312132966285391
+  onClickAction: 0
+  onClickCustom:
+    m_PersistentCalls:
+      m_Calls: []
+  selectAnimation:
+    rid: 5520312132966285392
+  showSelectionMark: 0
+  maxSelectedCards: 0
+  deselectVisualsOnRemove: 0
+  allowPickup: 0
+  resetRotationOnPickup: 0
+  allowReorderingDuringDrag: 0
+  reorderYThreshold: 1.5
+  onlyTopCardInteractive: 0
+  allowNavigation: 0
+  defaultFocus: 0
+  wrapNavigation: 0
+  navigateUp: {fileID: 0}
+  navigateDown: {fileID: 0}
+  navigateLeft: {fileID: 0}
+  navigateRight: {fileID: 0}
+  isTargetable: 0
+  isPlayerHand: 0
+  AttackingCardParent: {fileID: 0}
+  enableTilt: 1
+  tiltTowardsCursor: 1
+  autoTiltAmount: 5
+  manualTiltAmount: 15
+  tiltSpeed: 40
+  events:
+    cardAdded:
+      m_PersistentCalls:
+        m_Calls: []
+    cardRemoved:
+      m_PersistentCalls:
+        m_Calls: []
+    selectionChanged:
+      m_PersistentCalls:
+        m_Calls: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5520312132966285391
+      type: {class: ScaleUpHoverAnimation, ns: CCP, asm: CardControllerPro}
+      data:
+        scaleMultiplier: 1.15
+        duration: 0.2
+    - rid: 5520312132966285392
+      type: {class: LiftSelectAnimation, ns: CCP, asm: CardControllerPro}
+      data:
+        liftAmount: 50
+        duration: 0.2
 --- !u!1 &1735913235
 GameObject:
   m_ObjectHideFlags: 0

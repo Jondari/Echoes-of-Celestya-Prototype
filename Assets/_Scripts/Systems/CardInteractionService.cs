@@ -21,4 +21,41 @@ public static class CardInteractionService
         PlayCardGA playCardGA = new(card, target);
         ActionSystem.Instance.Perform(playCardGA);
     }
+
+    public static bool CanInteractWith(Card card)
+    {
+        return card != null
+            && CardSystem.Instance != null
+            && Interactions.Instance != null
+            && BattleFlowSystem.Instance != null
+            && ActionSystem.Instance != null
+            && Interactions.Instance.PlayerCanInteract()
+            && CardSystem.Instance.ContainsInHand(card);
+    }
+
+    public static bool TryPlay(Card card, EnemyView target = null)
+    {
+        if (!CanInteractWith(card) || ManaSystem.Instance == null)
+            return false;
+
+        if (!HasEnoughMana(card))
+            return false;
+
+        if (RequiresManualTarget(card))
+        {
+            if (target == null)
+                return false;
+
+            Play(card, target);
+        }
+        else
+        {
+            if (target != null)
+                return false;
+
+            Play(card);
+        }
+
+        return true;
+    }
 }

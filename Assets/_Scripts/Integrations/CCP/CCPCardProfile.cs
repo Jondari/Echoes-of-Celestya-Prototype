@@ -75,4 +75,37 @@ public class CCPCardProfile : CCPCardData
             binding.Owner.RecoverAfterUse(card, binding.Model);
         }
     }
+
+    public override void OnTargetingStart(CCPCard card)
+    {
+        CCP.CardGroup group = card.parentCardGroup;
+
+        if (group == null)
+            return;
+
+        // Preserve the arrow's position while moving the card.
+        CCPArrowView arrowView = card.GetComponentInChildren<CCPArrowView>();
+
+        Vector3 arrowPosition = arrowView != null
+            ? arrowView.transform.position
+            : Vector3.zero;
+
+        // Restore the card's original scale and orientation.
+        group.HoverAnimationSafe.Unhover(card);
+
+        // Recalculate the card's resting position in the hand.
+        group.OnCardUnhovered(card);
+
+        card.transform.SetPositionAndRotation(
+            card.destinationPosition,
+            card.destinationRotation);
+
+        // Keep the arrow pointing at the cursor.
+        if (arrowView != null && card.dynamicArrow != null)
+        {
+            card.dynamicArrow.PointAtWorld(
+                card.transform.position,
+                arrowPosition);
+        }
+    }
 }
